@@ -74,7 +74,7 @@ Because the chain is public and the rules are written in its software, a long li
 - read everything recorded on the chain, including every subnet's scores and payments;
 - buy any subnet's token;
 - stake tokens behind any validator, without that validator's consent;
-- register as a miner on any subnet that accepts registrations, which in December 2026 was all 142 of them, by paying the fee.[^chain-weekly]
+- register as a miner on any subnet that accepts registrations, which in December 2026 was all 145 of them, by paying the fee.[^chain-weekly]
 
 And without your key, nobody can sign anything on your behalf.
 

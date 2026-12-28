@@ -6,7 +6,7 @@ title: "Chapter 14. How the network shares out new TAO"
 
 ### Price as the signal
 
-The network needs a rule for dividing new TAO among its subnets, 142 in December 2026.[^chain-weekly] It cannot judge whether weather forecasts are worth more than computing power. Instead, it lets the market judge: since June 2026, a subnet's share of new TAO depends on the price of its token.[^runtime] The more people are willing to pay for a subnet's token, the larger its share.
+The network needs a rule for dividing new TAO among its subnets, 145 in December 2026.[^chain-weekly] It cannot judge whether weather forecasts are worth more than computing power. Instead, it lets the market judge: since June 2026, a subnet's share of new TAO depends on the price of its token.[^runtime] The more people are willing to pay for a subnet's token, the larger its share.
 
 ### A moving average
 
@@ -20,9 +20,13 @@ The network does not use the price of the moment. It uses a **moving average** o
 
 Since 18 December 2026, the network lowers the average of a subnet whose pool was filled recently. It compares two amounts: the TAO of recent purchases, and all the TAO in the pool. If recent purchases make up 10% of the pool, the average counts for 10% less. The TAO paid to register the subnet counts as a recent purchase too. Sales cancel the latest purchases first, and what is left fades with time, by half in about two weeks.[^code-maturity] So someone who buys a large amount of a token to win the subnet more TAO gains only part of the effect within days, and the rest only if the purchase is held for weeks.
 
+### Shallow pools count for less
+
+Since 27 December 2026, the network also lowers the average of a subnet whose pool holds little TAO. It multiplies the average by the TAO in the pool, divided by that TAO plus 1,000 TAO. A pool of 9,000 TAO counts for 90%, a pool of 1,000 TAO for half, and a pool of 100 TAO for about 9%. This reduction and the one for recent purchases apply together.[^code-depth] The network's administrators (Chapter 11) set the 1,000 TAO and can change it, or set it to zero to turn the reduction off. They first set it to 3,000 TAO, and lowered it to 1,000 TAO about two hours later.[^chain-depth]
+
 ### Withheld miners' pay no longer counts
 
-The average price, lowered for recent purchases, sets the subnet's **claim** on new TAO: the higher the average, the larger the claim. From June to December 2026, the claim was also reduced in proportion to any share of miners' pay that the owner routed to their own keys (Chapter 15). An owner who withheld half of what miners should earn saw their subnet's claim halved; an owner who withheld all of it received no new TAO at all.[^code-coinbase] Since 15 December 2026, withholding miners' pay no longer lowers the claim.[^code-withheld]
+The average price, lowered for recent purchases and for a shallow pool, sets the subnet's **claim** on new TAO: the higher the average, the larger the claim. From June to December 2026, the claim was also reduced in proportion to any share of miners' pay that the owner routed to their own keys (Chapter 15). An owner who withheld half of what miners should earn saw their subnet's claim halved; an owner who withheld all of it received no new TAO at all.[^code-coinbase] Since 15 December 2026, withholding miners' pay no longer lowers the claim.[^code-withheld]
 
 ### The gate: small subnets get little or nothing
 
@@ -47,14 +51,15 @@ A subnet also receives nothing unless all of the following are true:
 
 ### How the rule has changed
 
-This rule is recent, and it changed at least six times between November 2025 and December 2026:
+This rule is recent, and it changed at least seven times between November 2025 and December 2026:
 
 - from November 2025, shares followed **net flows**: how much TAO people staked into a subnet minus how much they took out;
 - from 23 June 2026, shares followed the **average price**, reduced for withheld miners' pay;
 - from 27 July 2026, the **gate** was added;[^runtime]
 - from 23 November 2026, the gate's threshold was the claim of the 48th largest subnet instead of the 32nd;[^code-gate-rank]
 - from 15 December 2026, withheld miners' pay no longer reduced a subnet's share;[^code-withheld]
-- from 18 December 2026, recent purchases counted for less.[^code-maturity]
+- from 18 December 2026, recent purchases counted for less;[^code-maturity]
+- from 27 December 2026, a shallow pool counted for less.[^code-depth]
 
 A further change has been proposed: Const said in September 2026 that the network would start measuring buying from outside Bittensor and use it in sharing out TAO, and to "expect it in early 2027".[^keynote]
 
@@ -89,10 +94,10 @@ Across the network, only 28% of new TAO was added to pools by injection; the oth
 
 ### Summary
 
-- Each subnet's share of new TAO depends on a **moving average of its token's price**, which follows a lasting change within a day or two on all but young subnets. Since December 2026, recent purchases count for less, and miners' pay that the owner withholds no longer reduces the share.
+- Each subnet's share of new TAO depends on a **moving average of its token's price**, which follows a lasting change within a day or two on all but young subnets. Since December 2026, recent purchases and shallow pools count for less, and miners' pay that the owner withholds no longer reduces the share.
 - A **gate** pushes the share of subnets below a threshold (the claim of the 48th largest subnet) towards zero; the TAO taken goes to the others.
 - A subnet receives nothing unless it has started, accepts miners and has not been switched off by the administrators.
-- The rule changed at least six times between November 2025 and December 2026, and a further change is proposed for 2027.
+- The rule changed at least seven times between November 2025 and December 2026, and a further change is proposed for 2027.
 - Arriving TAO is either **injected** with new tokens (price unchanged, pool deeper) or used for a **chain buy** (price supported). Young subnets mostly inject; older ones mostly buy.
 
 [^runtime]: Taostats runtime history (software versions and their dates); Taostats documentation, "How emission works"; subtensor version 490, `coinbase/subnet_emissions.rs`.
@@ -111,3 +116,7 @@ Across the network, only 28% of new TAO was added to pools by injection; the oth
 [^code-maturity]: Subtensor version 602, `pallets/subtensor/src/coinbase/subnet_emissions.rs` (the average price is multiplied by 1 − `FlowPriceMaturityLambda` × recent purchases and registration funding ÷ the pool's TAO, never below zero), https://github.com/RaoFoundation/subtensor/blob/v602/pallets/subtensor/src/coinbase/subnet_emissions.rs ; and `pallets/subtensor/src/coinbase/credited_flow.rs` (`flow_buy`, `flow_out` and `aging`: purchases are added, sales take away the most recent first, and what is left fades on two clocks, 216,000 and 432,000 blocks, so by half in about 14 days), https://github.com/RaoFoundation/subtensor/blob/v602/pallets/subtensor/src/coinbase/credited_flow.rs ; chain storage `FlowPriceMaturityLambda`: not set at block 9,752,063, 1 from block 9,752,064 (18 December 2026, 21:27 UTC, software version 600). Taostats documentation, "TAO flow" (https://taostats.io/docs/concepts/how-emission-works/tao-flow), agrees. Read 25 December 2026.
 
 [^code-gate-rank]: Subtensor version 602, `pallets/subtensor/src/coinbase/subnet_emissions.rs`, `effective_emission_gate_bar` (the threshold is the claim ranked at `EmissionBarRank`), https://github.com/RaoFoundation/subtensor/blob/v602/pallets/subtensor/src/coinbase/subnet_emissions.rs ; chain storage `EmissionBarRank`: not set at block 9,571,332, so the code's default of 32 held; 48 from block 9,571,333 (23 November 2026, 18:54 UTC). `EmissionGateBar` (the threshold): 0.88% at block 9,520,400 (16 November 2026) and 0.61% at block 9,801,758 (25 December 2026). Bittensor documentation, "Emissions" (https://www.bittensor.com/docs/concepts/emissions), still gave the 32nd. Read 25 December 2026.
+
+[^code-depth]: Subtensor version 603, `pallets/subtensor/src/coinbase/subnet_emissions.rs`, `effective_price_factor` (when `FlowPriceLiquidityK` is above zero, the average price is multiplied by (the pool's TAO − `FlowPriceMaturityLambda` × recent purchases and registration funding) ÷ (the pool's TAO + `FlowPriceLiquidityK`); a pool with no TAO counts for nothing), https://github.com/RaoFoundation/subtensor/blob/v603/pallets/subtensor/src/coinbase/subnet_emissions.rs ; and `pallets/admin-utils/src/lib.rs`, `sudo_set_flow_price_liquidity_k` (set by the administrators' root call only; 0 turns the reduction off), https://github.com/RaoFoundation/subtensor/blob/v603/pallets/admin-utils/src/lib.rs
+
+[^chain-depth]: Chain storage `SubtensorModule.FlowPriceLiquidityK`, read on the archive node on 28 December 2026: 0 at block 9,816,465; 3,000,000,000,000 RAO (3,000 TAO) from block 9,816,466 (27 December 2026, 20:07 UTC); 1,000,000,000,000 RAO (1,000 TAO) from block 9,817,013 (27 December 2026, 21:56 UTC), and still at block 9,820,083.
