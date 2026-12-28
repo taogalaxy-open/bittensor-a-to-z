@@ -13,7 +13,7 @@ Rules (timings, fees, limits) are written without a date and checked against the
 | Next TAO halving | expected around late 2029 | 12 |
 | TAO price | $189.67 (down 29% over 30 days) | 12 |
 | Value of new TAO | about $683,000 a day; about $249 million a year | 12, 18 |
-| Number of subnets | 142 (December 2026); at most 160, a limit raised from 128 by 26 November 2026[^ts-limit][^chain-weekly] | 8, 23 |
+| Number of subnets | 145 (December 2026); at most 160, a limit raised from 128 by 26 November 2026[^ts-limit][^chain-weekly] | 8, 23 |
 | Subnet registration cost | about 86 TAO paid (9–15 November); asking price about 136 TAO on 16 November | 8, 19 |
 | Protection of a new subnet | 60 days (432,000 blocks) | 8, 19 |
 | New subnet tokens per block | 1 per subnet (7,200 a day) | 15 |
@@ -27,14 +27,14 @@ Rules (timings, fees, limits) are written without a date and checked against the
 | Share of new TAO used for chain buys | 72% | 14 |
 | Gate threshold | the claim of the 48th largest subnet; about 0.6% of all subnets' combined claims (December 2026)[^code-gate-rank] | 14 |
 | Concentration of new TAO | top 10 subnets 64.9%, top 20 86.0%; 32 subnets none | 14 |
-| Slots per subnet | 256 on 127 subnets (December 2026) | 20 |
+| Slots per subnet | 256 on 130 subnets (December 2026) | 20 |
 | Slot price | 0.0005–3.16 TAO; median 0.022 | 20 |
-| Newcomer immunity | 5,000 blocks (about 17 hours) on 80 subnets (December 2026) | 20 |
-| Validator permits | 64 on 130 subnets (December 2026); stake weight above 1,000 | 6, 20 |
+| Newcomer immunity | 5,000 blocks (about 17 hours) on 83 subnets (December 2026) | 20 |
+| Validator permits | 64 on 133 subnets (December 2026); stake weight above 1,000 | 6, 20 |
 | Weight of root TAO in each subnet | 0.18 per TAO | 9, 20 |
 | Validator take | 0–18% | 6 |
-| Round length | 360 blocks (about 72 minutes) on 138 subnets (December 2026) | 21 |
-| Commit-reveal | on in 101 subnets (December 2026) | 21 |
+| Round length | 360 blocks (about 72 minutes) on 141 subnets (December 2026) | 21 |
+| Commit-reveal | on in 104 subnets (December 2026) | 21 |
 | Coldkey swap delay | 5 days (36,000 blocks); none since 10 December 2026 | 4 |
 | Subnets with paying customers | 23, according to Const (September 2026) | 10 |
 | Self-reported company revenue | about $53.6 million a year for 7 subnets (Lium $35.5 million) | 10, 18 |

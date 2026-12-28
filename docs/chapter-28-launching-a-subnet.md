@@ -19,7 +19,7 @@ An owner can pay the registration cost alone, or raise it through a **crowdloan*
 ### Before registering
 
 - **Write and test the mechanism first.** The protected period is only 60 days, and the clock starts at registration. Bittensor's developers provide tools to run a copy of the main chain on one's own computer, with the real rules, so that a mechanism can be tested on realistic conditions before launch.[^code-clone]
-- **Prepare the miners' side:** clear instructions, a working example miner, a description of the scoring. Miners choose among 142 subnets (December 2026); the clearest ones attract them first.[^chain-weekly]
+- **Prepare the miners' side:** clear instructions, a working example miner, a description of the scoring. Miners choose among 145 subnets (December 2026); the clearest ones attract them first.[^chain-weekly]
 - **Prepare the product side:** who will buy the output, and how revenue will reach the token (buybacks, gamma). Stakers increasingly ask.
 
 ### Launch week

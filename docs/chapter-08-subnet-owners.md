@@ -14,7 +14,7 @@ The owner then writes the subnet's rules, usually as software that miners and va
 
 ### The limit on subnets
 
-Bittensor allows at most 160 subnets.[^ts-limit] In December 2026 there were 142, so a new subnet could be added without removing any.[^chain-weekly] Until late November 2026 the limit was 128 and all 128 places were taken, so every new subnet had to replace an existing one (Chapter 23). When all places are taken, registering a new subnet removes the existing subnet whose token has had the lowest price, among those not currently protected.
+Bittensor allows at most 160 subnets.[^ts-limit] In December 2026 there were 145, so a new subnet could be added without removing any.[^chain-weekly] Until late November 2026 the limit was 128 and all 128 places were taken, so every new subnet had to replace an existing one (Chapter 23). When all places are taken, registering a new subnet removes the existing subnet whose token has had the lowest price, among those not currently protected.
 
 New subnets are protected for 60 days (432,000 blocks).[^ts-net] After that, a subnet whose token sinks to the bottom of the rankings can be removed the next time anyone registers while all places are taken. Between early October and mid-November 2026, twelve new subnets were registered, each replacing a removed one.[^ts-reg]
 
@@ -50,7 +50,7 @@ A subnet can be financed collectively: a **crowdloan** lets many people contribu
 ### Summary
 
 - An owner creates a subnet by paying a registration cost in TAO (about 86–136 TAO in mid-November 2026) and writes its rules.
-- Bittensor allows at most 160 subnets; there were 142 in December 2026. When all places are taken, each new subnet replaces the lowest-priced unprotected one; new subnets are protected for 60 days.
+- Bittensor allows at most 160 subnets; there were 145 in December 2026. When all places are taken, each new subnet replaces the lowest-priced unprotected one; new subnets are protected for 60 days.
 - Owners control the rules, many settings, and how new tokens are split (owner share 0–33%).
 - Owners can lose their subnet through removal, or a transfer of ownership to committed holders after a year.
 - On day one, the owner's validator holds most of the influence, by default.

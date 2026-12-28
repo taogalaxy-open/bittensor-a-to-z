@@ -8,7 +8,7 @@ title: "Chapter 20. Slots"
 
 Every subnet has a fixed number of numbered places, which Bittensor calls **UIDs** and this book calls slots. Every participant who does work in a subnet, miner or validator, occupies one slot with one hotkey.
 
-In December 2026, 127 subnets had 256 slots, three had 64, and twelve had between 82 and 2,500.[^chain-weekly] The largest number belongs to subnets using a different scoring system, Null consensus (Chapter 21), which allows more slots.
+In December 2026, 130 subnets had 256 slots, three had 64, and twelve had between 82 and 2,500.[^chain-weekly] The largest number belongs to subnets using a different scoring system, Null consensus (Chapter 21), which allows more slots.
 
 ### The price of a slot
 
@@ -24,7 +24,7 @@ On four subnets in December 2026, part of the price was a **deposit** (collatera
 
 ### Protection for newcomers
 
-A newcomer cannot be removed for a set period after registering, its **immunity**. In December 2026 this was 5,000 blocks, about 17 hours, on 80 subnets; elsewhere it ranged from 1 to 65,535 blocks (12 seconds to 9 days).[^chain-weekly] Immunity gives a new miner time to be tested and scored before competing for survival.
+A newcomer cannot be removed for a set period after registering, its **immunity**. In December 2026 this was 5,000 blocks, about 17 hours, on 83 subnets; elsewhere it ranged from 1 to 65,535 blocks (12 seconds to 9 days).[^chain-weekly] Immunity gives a new miner time to be tested and scored before competing for survival.
 
 ### Who gets removed
 
@@ -37,7 +37,7 @@ Owners can also shrink their subnet, at most once every 30 days and never below 
 
 ### Validator seats
 
-Validators occupy slots like miners. What makes a slot a validator is a **permit**, which the network grants to the participants with the most **stake weight**, up to a limit: 64 per subnet on 130 subnets in December 2026.[^chain-weekly] A participant also needs a stake weight above 1,000. The owner's slot always gets a permit.
+Validators occupy slots like miners. What makes a slot a validator is a **permit**, which the network grants to the participants with the most **stake weight**, up to a limit: 64 per subnet on 133 subnets in December 2026.[^chain-weekly] A participant also needs a stake weight above 1,000. The owner's slot always gets a permit.
 
 Stake weight combines two things: the subnet's own tokens staked behind the hotkey, plus 0.18 for every TAO staked behind the same hotkey on root (Chapter 9). Stake can also be lent: a validator can pass part of its stake weight in a subnet to up to five other hotkeys, its **children**, which is how root validators back new owners by default.[^code-parent]
 

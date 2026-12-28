@@ -30,7 +30,7 @@ Validators also keep a commission, called their **take**, on what their stakers 
 
 ### Two problems validators create
 
-- **Lazy copying.** A validator could skip the expensive work of testing miners and simply copy the scores that others send, which are public. Many subnets therefore use **commit-reveal**: validators submit their scores in a hidden form, and the scores are revealed only after a delay, by which time copying them is stale. In December 2026, 101 subnets had it switched on.[^chain-weekly] Validators' pay pushes in the same direction. Each validator builds up **bonds**, a running record of the miners it backed, and backing a good miner before the others do earns more (Chapter 21).[^docs-validating] A copier, always a step behind, misses that.
+- **Lazy copying.** A validator could skip the expensive work of testing miners and simply copy the scores that others send, which are public. Many subnets therefore use **commit-reveal**: validators submit their scores in a hidden form, and the scores are revealed only after a delay, by which time copying them is stale. In December 2026, 104 subnets had it switched on.[^chain-weekly] Validators' pay pushes in the same direction. Each validator builds up **bonds**, a running record of the miners it backed, and backing a good miner before the others do earns more (Chapter 21).[^docs-validating] A copier, always a step behind, misses that.
 - **Concentration.** Because influence follows stake, a few validators with large stake can dominate a subnet's judgement. This is especially true when a subnet is new, as Chapter 8 explains.
 
 ### In practice
